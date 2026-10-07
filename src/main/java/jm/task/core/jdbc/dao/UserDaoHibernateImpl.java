@@ -82,12 +82,11 @@ public class UserDaoHibernateImpl implements UserDao {
         try (Session session = Util.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
 
-            User user = session.get(User.class, id);
-            if (user != null) {
-                session.remove(user);
-                transaction.commit();
-            }
+            session.createQuery("DELETE FROM User WHERE id = :id")
+                    .setParameter("id", id)
+                    .executeUpdate();
 
+            transaction.commit();
 
         } catch (Exception e) {
             if (transaction != null) {
